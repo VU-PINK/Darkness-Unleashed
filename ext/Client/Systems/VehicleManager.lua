@@ -26,14 +26,17 @@ function VehicleManager:OnEntityRegister(p_LevelData)
 
 					for l_ComponentKey, l_Component in pairs(l_VehicleData.Components) do
 						if l_Component.type == 1 and l_Component.enabled then
-							VehicleManager:AddPointLight(l_Component, self.m_CurrentChassisData, l_VehicleData)
+							self:AddPointLight(l_Component, self.m_CurrentChassisData, l_VehicleData)
 						elseif l_Component.type == 2 and l_Component.enabled then
-							VehicleManager:AddSpotLight(l_Component, self.m_CurrentChassisData, l_VehicleData)
+							self:AddSpotLight(l_Component, self.m_CurrentChassisData, l_VehicleData)
 						end
 					end
 				end
 			end
 		end
+
+		-- The game frees this data with the level.
+		self:RegisterVars()
 	end
 end
 
